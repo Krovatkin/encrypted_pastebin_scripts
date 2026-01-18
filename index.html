@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,17 +18,15 @@
             padding: 40px 20px;
             line-height: 1.6;
         }
-
         .container {
             max-width: 900px;
             margin: 0 auto;
             background: white;
             padding: 40px;
             border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
             position: relative;
         }
-
         h1 {
             margin-top: 0;
             border-bottom: 2px solid #eee;
@@ -37,14 +34,12 @@
             margin-bottom: 30px;
             font-weight: 300;
         }
-
         .header-actions {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
         }
-
         .btn {
             padding: 8px 16px;
             border-radius: 4px;
@@ -53,33 +48,27 @@
             font-size: 0.9em;
             transition: background 0.2s;
         }
-
         .btn-primary {
             background: #007bff;
             color: white;
         }
-
         .btn-primary:hover {
             background: #0056b3;
         }
-
         #download-btn {
             display: none;
             background: #28a745;
             color: white;
         }
-
         #download-btn:hover {
             background: #218838;
         }
-
         .paste-container {
             margin-bottom: 30px;
             border: 1px solid #eee;
             border-radius: 6px;
             overflow: hidden;
         }
-
         .paste-header {
             background-color: #fafafa;
             padding: 10px 15px;
@@ -90,17 +79,14 @@
             justify-content: space-between;
             font-family: monospace;
         }
-
         .paste-content-display {
             background-color: white;
         }
-
         pre {
             margin: 0;
             padding: 15px;
             overflow-x: auto;
         }
-
         /* Loading state */
         .loading {
             padding: 20px;
@@ -108,277 +94,285 @@
             color: #888;
             font-style: italic;
         }
-
         .error {
             color: #d32f2f;
         }
-
         #retry-btn {
             display: none;
             margin: 20px auto;
         }
     </style>
 </head>
-
 <body>
 
-    <div class="container">
-        <div class="header-actions">
-            <h1>Encrypted Pastebin</h1>
-            <button id="download-btn" class="btn">Download ZIP</button>
+<div class="container">
+    <div class="header-actions">
+        <h1>Encrypted Pastebin</h1>
+        <button id="download-btn" class="btn">Download ZIP</button>
+    </div>
+    
+    <button id="retry-btn" class="btn btn-primary">Enter Password</button>
+
+    
+    <div class="paste-container" data-filename="generate_payloads.sh" data-language="bash">
+        <div class="paste-header">
+            <span>generate_payloads.sh</span>
+            <span class="status">Locked</span>
         </div>
-
-        <button id="retry-btn" class="btn btn-primary">Enter Password</button>
-
-        <!-- Paste 1: C++ -->
-        <div class="paste-container" data-filename="test.cpp" data-language="cpp">
-            <div class="paste-header">
-                <span>test.cpp</span>
-                <span class="status">Locked</span>
-            </div>
-            <!-- Encrypted content goes here -->
-            <div class="encrypted-payload" style="display:none;">
-                U2FsdGVkX182HPxIbBR1tsprkbxjC8JP6tv0bvMZ8MHP0NbJWXeJHqAou7AV8r+z
-                zmpxeuYncm0Loa7ltW9dn0ZTlta5zkwS9uk4GWntYNyvKX8ONarFEXxzN1ssVdvQ
-                Z83Jm07stx5/AYuJsrrJLcqzPk50AZyMgZlR9sRZ2LYIotcU1YZCkLOvmwkFDfWf
-            </div>
-            <div class="paste-content-display">
-                <div class="loading">Waiting for decryption...</div>
-            </div>
+        <div class="encrypted-payload" style="display:none;">
+U2FsdGVkX19PJLqiN5mqMJZE3XizgufjFyn3zlUaqHG9mvDw/f6WUYSx86HsIovY
+uJN2MT4TXmiZPERHEw/2z1WWMJpqsaT3uIGQzllzO+VCbkBNozUs0RT8LYZpSG/D
+VZR7gYImZL9wc8Zs0o5yixkPyZ2RCv92HqGbic2wiuz58u9Gu/r8SQT+A8Y/vFa9
+mFXlIQNYO5S2weCrC2Glel7L91E2ic5FCBAMh9EsaaoyruTZf7KNn6xB9EXNu3Fr
+hQiirigJE6+wcy2M32oEWtQiQGdlz5QBu989VLUx5gwzxjHRP8GRDT0+4wY/UOh0
+mrzcKApFTmKRabOoZ92wXyiqr4KR1WzRJ96N19LkB6Yzi74p84ND/F7qtPh/nC/P
++dist0UwasFvblEtg+xM3KuorfLyjPIDfRLwozaXuR7Ib5WxHYJn5mDzObc0pOsZ
+kl6lFwPM+SDGg0Vt1hrRzj5ioAjQf8jCwNlgefvwu1pZA5SWQAMMCMPUUVRAjPhH
+I6SZSHJKvFUMnA/aLoMVUHgxVKFOogJHaHPxuOzAxHRX7PRXbakfpXilJ6+ZnxZ1
+widl+2VI+NGXuqAcUubFkebvIsWKlBWPaIEH7qO1LeHbdptF/loNH7nHz7r7xIQP
+rZtDA7mDJ7f5BI46QsQ5zRIuoBvyR2ngJF2Cjfwu+PYNR1TGPSvFgc4jMLyCa2+L
+WDmjKYUph43nRYCY0mNQ2u7x8N6fuUPYQiou0y8ufDXCns1W7YuKD0Mh86jq1eFr
+3jkdq2YOpjIUxlySAIgyh4DDXYxh6YFKbxgBUMF6Sc+p2TPpfgfJshVVPocn8N3O
+NuRIHVRXPFw/Nth9gw0RCOpy5mKft+GEa+j7HRMK/xADMaqz8MW5IfvyA4dT4koa
+fD4W9gszdWe2Dq/JrQsxSAb1IOOIGMVyHx72sxqJCS2BLh0i5mjo1ZoZ13tGLgxi
+fdAfJn8IkZxjkIa01M9gfi9pfM3Bo3ZiI+M3+5eeieQWIrhwfRPevSFSxByas7Uv
+evQPx8yiKHmZ09jZhtXsKFjpBrJdg3h6utP/m6URWkUsY0rrX92kBmGFs4mlaYef
+hwHlhPNGNKh0K8wjgbYRE++I1cYLdaLLzjXmiSgsITqRrLBbK9e6wAwbZRK0QOFV
+v2neVf2Q9dsNC5/Co70ajOlOS5I+EAzUVoKd47r1SOoxBONoTNLPzbC8rMHPg3Cg
+zegk6kSEOeMXSswACJv2YLPTqEm92XT1COK5+o4YzUM=
         </div>
-
-        <!-- Paste 2: Python -->
-        <div class="paste-container" data-filename="test.py" data-language="python">
-            <div class="paste-header">
-                <span>test.py</span>
-                <span class="status">Locked</span>
-            </div>
-            <div class="encrypted-payload" style="display:none;">
-                U2FsdGVkX18c9DT8wx01TpUf51+f/tYlJbNZyhi0fzjuzupYwXp/4F4FNNrAAj3e
-                1mCjsLY0QOYepahCBGx9fRi5y0v79zm53ZRmGlMrOH0fbMZ/iz5sM7uTTB6+ZBLB
-                sMQxBCamHfaKECyylZm1g3k1K//Zjq77f0Syd1Bja1I=
-            </div>
-            <div class="paste-content-display">
-                <div class="loading">Waiting for decryption...</div>
-            </div>
+        <div class="paste-content-display">
+            <div class="loading">Waiting for decryption...</div>
         </div>
     </div>
 
-    <script>
-        // Logic to Decrypt OpenSSL
-        async function decryptOpenSSL(base64Ciphertext, password) {
+    <div class="paste-container" data-filename="secret_app.js" data-language="javascript">
+        <div class="paste-header">
+            <span>secret_app.js</span>
+            <span class="status">Locked</span>
+        </div>
+        <div class="encrypted-payload" style="display:none;">
+U2FsdGVkX1/iuRBJd25gorXNq6+dJ6bToQtkfO4VEbk1jmM2y6yXmqwVjDKHUHRk
+        </div>
+        <div class="paste-content-display">
+            <div class="loading">Waiting for decryption...</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Logic to Decrypt OpenSSL
+async function decryptOpenSSL(base64Ciphertext, password) {
+  try {
+      // 1. Convert Base64 to Uint8Array
+      // Remove newlines and whitespace
+      const cleanBase64 = base64Ciphertext.replace(/\s/g, '');
+      const binaryString = atob(cleanBase64);
+      const data = new Uint8Array(binaryString.length);
+      for (let i = 0; i < binaryString.length; i++) {
+        data[i] = binaryString.charCodeAt(i);
+      }
+
+      // 2. Extract Salt (OpenSSL format: "Salted__" + 8 bytes salt + ciphertext)
+      // Check for "Salted__" magic header
+      const magic = new TextDecoder().decode(data.slice(0, 8));
+      if (magic !== "Salted__") {
+          throw new Error("Invalid OpenSSL encrypted data: Missing 'Salted__' header");
+      }
+
+      const salt = data.slice(8, 16);
+      const ciphertext = data.slice(16);
+
+      // 3. Import Password
+      const passwordKey = await window.crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        { name: "PBKDF2" },
+        false,
+        ["deriveBits"]
+      );
+
+      // 4. Derive Key and IV
+      const derivedBits = await window.crypto.subtle.deriveBits(
+        {
+          name: "PBKDF2",
+          salt: salt,
+          iterations: 100000,
+          hash: "SHA-256"
+        },
+        passwordKey,
+        384 // 256 (Key) + 128 (IV)
+      );
+
+      const keyBytes = derivedBits.slice(0, 32);
+      const ivBytes = derivedBits.slice(32, 48);
+
+      // 5. Import the derived key for AES-CBC
+      const aesKey = await window.crypto.subtle.importKey(
+        "raw",
+        keyBytes,
+        { name: "AES-CBC" },
+        false,
+        ["decrypt"]
+      );
+
+      // 6. Decrypt
+      const decryptedContent = await window.crypto.subtle.decrypt(
+        { name: "AES-CBC", iv: ivBytes },
+        aesKey,
+        ciphertext
+      );
+
+      return new TextDecoder().decode(decryptedContent);
+  } catch (e) {
+      throw e;
+  }
+}
+
+async function tryDecryptAll(password) {
+    const pastes = document.querySelectorAll('.paste-container');
+    let successCount = 0;
+    
+    for (const paste of pastes) {
+        const payloadDiv = paste.querySelector('.encrypted-payload');
+        const displayDiv = paste.querySelector('.paste-content-display');
+        const statusSpan = paste.querySelector('.status');
+        const language = paste.dataset.language || 'text';
+
+        // Skip if already successfully decrypted
+        if (statusSpan.textContent === "Decrypted") {
+            successCount++;
+            continue;
+        }
+
+        if (payloadDiv) {
+            const encryptedText = payloadDiv.textContent.trim();
+            
             try {
-                // 1. Convert Base64 to Uint8Array
-                // Remove newlines and whitespace
-                const cleanBase64 = base64Ciphertext.replace(/\s/g, '');
-                const binaryString = atob(cleanBase64);
-                const data = new Uint8Array(binaryString.length);
-                for (let i = 0; i < binaryString.length; i++) {
-                    data[i] = binaryString.charCodeAt(i);
+                // Update text to show we are trying
+                const loadingDiv = displayDiv.querySelector('.loading');
+                if (loadingDiv) loadingDiv.textContent = "Attempting decryption...";
+
+                const decryptedText = await decryptOpenSSL(encryptedText, password);
+                
+                // Success: Update UI
+                statusSpan.textContent = "Decrypted";
+                statusSpan.style.color = "#28a745"; // Green
+                
+                // Store decrypted text for download functionality
+                paste.dataset.decryptedContent = decryptedText;
+                
+                const pre = document.createElement('pre');
+                const code = document.createElement('code');
+                code.className = `language-${language}`;
+                code.textContent = decryptedText;
+                
+                pre.appendChild(code);
+                displayDiv.innerHTML = '';
+                displayDiv.appendChild(pre);
+                
+                hljs.highlightElement(code);
+                successCount++;
+
+            } catch (err) {
+                // Show error but don't fail hard, user can try another password
+                statusSpan.textContent = "Locked"; 
+                statusSpan.style.color = "#666";
+                
+                // Reset display to loading/waiting state if it was failed
+                const loadingDiv = displayDiv.querySelector('.loading');
+                if (loadingDiv) {
+                    loadingDiv.innerHTML = `<span class="error">Decryption failed. Wrong password?</span>`;
                 }
-
-                // 2. Extract Salt (OpenSSL format: "Salted__" + 8 bytes salt + ciphertext)
-                // Check for "Salted__" magic header
-                const magic = new TextDecoder().decode(data.slice(0, 8));
-                if (magic !== "Salted__") {
-                    throw new Error("Invalid OpenSSL encrypted data: Missing 'Salted__' header");
-                }
-
-                const salt = data.slice(8, 16);
-                const ciphertext = data.slice(16);
-
-                // 3. Import Password
-                const passwordKey = await window.crypto.subtle.importKey(
-                    "raw",
-                    new TextEncoder().encode(password),
-                    { name: "PBKDF2" },
-                    false,
-                    ["deriveBits"]
-                );
-
-                // 4. Derive Key and IV
-                const derivedBits = await window.crypto.subtle.deriveBits(
-                    {
-                        name: "PBKDF2",
-                        salt: salt,
-                        iterations: 100000,
-                        hash: "SHA-256"
-                    },
-                    passwordKey,
-                    384 // 256 (Key) + 128 (IV)
-                );
-
-                const keyBytes = derivedBits.slice(0, 32);
-                const ivBytes = derivedBits.slice(32, 48);
-
-                // 5. Import the derived key for AES-CBC
-                const aesKey = await window.crypto.subtle.importKey(
-                    "raw",
-                    keyBytes,
-                    { name: "AES-CBC" },
-                    false,
-                    ["decrypt"]
-                );
-
-                // 6. Decrypt
-                const decryptedContent = await window.crypto.subtle.decrypt(
-                    { name: "AES-CBC", iv: ivBytes },
-                    aesKey,
-                    ciphertext
-                );
-
-                return new TextDecoder().decode(decryptedContent);
-            } catch (e) {
-                throw e;
             }
         }
+    }
+    return successCount === pastes.length;
+}
 
-        async function tryDecryptAll(password) {
-            const pastes = document.querySelectorAll('.paste-container');
-            let successCount = 0;
-
-            for (const paste of pastes) {
-                const payloadDiv = paste.querySelector('.encrypted-payload');
-                const displayDiv = paste.querySelector('.paste-content-display');
-                const statusSpan = paste.querySelector('.status');
-                const language = paste.dataset.language || 'text';
-
-                // Skip if already successfully decrypted
-                if (statusSpan.textContent === "Decrypted") {
-                    successCount++;
-                    continue;
-                }
-
-                if (payloadDiv) {
-                    const encryptedText = payloadDiv.textContent.trim();
-
-                    try {
-                        // Update text to show we are trying
-                        const loadingDiv = displayDiv.querySelector('.loading');
-                        if (loadingDiv) loadingDiv.textContent = "Attempting decryption...";
-
-                        const decryptedText = await decryptOpenSSL(encryptedText, password);
-
-                        // Success: Update UI
-                        statusSpan.textContent = "Decrypted";
-                        statusSpan.style.color = "#28a745"; // Green
-
-                        // Store decrypted text for download functionality
-                        paste.dataset.decryptedContent = decryptedText;
-
-                        const pre = document.createElement('pre');
-                        const code = document.createElement('code');
-                        code.className = `language-${language}`;
-                        code.textContent = decryptedText;
-
-                        pre.appendChild(code);
-                        displayDiv.innerHTML = '';
-                        displayDiv.appendChild(pre);
-
-                        hljs.highlightElement(code);
-                        successCount++;
-
-                    } catch (err) {
-                        // Show error but don't fail hard, user can try another password
-                        statusSpan.textContent = "Locked";
-                        statusSpan.style.color = "#666";
-
-                        // Reset display to loading/waiting state if it was failed
-                        const loadingDiv = displayDiv.querySelector('.loading');
-                        if (loadingDiv) {
-                            loadingDiv.innerHTML = `<span class="error">Decryption failed. Wrong password?</span>`;
-                        }
-                    }
-                }
-            }
-            return successCount === pastes.length;
+// Download Button Logic
+async function downloadZip() {
+    const zip = new JSZip();
+    const pastes = document.querySelectorAll('.paste-container');
+    let count = 0;
+    
+    pastes.forEach(paste => {
+        const filename = paste.dataset.filename || `file_${count}.txt`;
+        const content = paste.dataset.decryptedContent;
+        if (content) {
+            zip.file(filename, content);
+            count++;
         }
+    });
+    
+    if (count > 0) {
+        const content = await zip.generateAsync({type: "blob"});
+        const url = URL.createObjectURL(content);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "decrypted_files.zip";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    } else {
+        alert("No decrypted files to download!");
+    }
+}
 
-        // Download Button Logic
-        async function downloadZip() {
-            const zip = new JSZip();
-            const pastes = document.querySelectorAll('.paste-container');
-            let count = 0;
-
-            pastes.forEach(paste => {
-                const filename = paste.dataset.filename || `file_${count}.txt`;
-                const content = paste.dataset.decryptedContent;
-                if (content) {
-                    zip.file(filename, content);
-                    count++;
-                }
-            });
-
-            if (count > 0) {
-                const content = await zip.generateAsync({ type: "blob" });
-                const url = URL.createObjectURL(content);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = "decrypted_files.zip";
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            } else {
-                alert("No decrypted files to download!");
-            }
+async function requestPasswordAndDecrypt() {
+    const retryBtn = document.getElementById('retry-btn');
+    retryBtn.style.display = "none";
+    
+    // Using simple window.prompt as requested
+    // Small timeout to allow UI to render if called immediately on load
+    await new Promise(r => setTimeout(r, 50));
+    
+    const pwd = prompt("Please enter the decryption password:");
+    
+    if (pwd) {
+        const success = await tryDecryptAll(pwd);
+        if (success) {
+            localStorage.setItem('pastebin_password', pwd);
+            document.getElementById('download-btn').style.display = 'block';
+        } else {
+            localStorage.removeItem('pastebin_password');
+            retryBtn.style.display = "block";
+            retryBtn.textContent = "Retry Password";
         }
+    } else {
+         retryBtn.style.display = "block";
+    }
+}
 
-        async function requestPasswordAndDecrypt() {
-            const retryBtn = document.getElementById('retry-btn');
-            retryBtn.style.display = "none";
+// UI Management
+document.addEventListener('DOMContentLoaded', async () => {
+    const retryBtn = document.getElementById('retry-btn');
+    retryBtn.onclick = requestPasswordAndDecrypt;
+    
+    document.getElementById('download-btn').onclick = downloadZip;
 
-            // Using simple window.prompt as requested
-            // Small timeout to allow UI to render if called immediately on load
-            await new Promise(r => setTimeout(r, 50));
+    // Check LocalStorage first
+    const storedPassword = localStorage.getItem('pastebin_password');
 
-            const pwd = prompt("Please enter the decryption password:");
-
-            if (pwd) {
-                const success = await tryDecryptAll(pwd);
-                if (success) {
-                    localStorage.setItem('pastebin_password', pwd);
-                    document.getElementById('download-btn').style.display = 'block';
-                } else {
-                    localStorage.removeItem('pastebin_password');
-                    retryBtn.style.display = "block";
-                    retryBtn.textContent = "Retry Password";
-                }
-            } else {
-                retryBtn.style.display = "block";
-            }
+    if (storedPassword) {
+        const authenticated = await tryDecryptAll(storedPassword);
+        if (!authenticated) {
+            console.log("Stored password failed");
+            localStorage.removeItem('pastebin_password');
+            retryBtn.style.display = "block";
+            retryBtn.textContent = "Stored password invalid. Click to login.";
+        } else {
+            // Already authenticated
+            document.getElementById('download-btn').style.display = 'block';
         }
-
-        // UI Management
-        document.addEventListener('DOMContentLoaded', async () => {
-            const retryBtn = document.getElementById('retry-btn');
-            retryBtn.onclick = requestPasswordAndDecrypt;
-
-            document.getElementById('download-btn').onclick = downloadZip;
-
-            // Check LocalStorage first
-            const storedPassword = localStorage.getItem('pastebin_password');
-
-            if (storedPassword) {
-                const authenticated = await tryDecryptAll(storedPassword);
-                if (!authenticated) {
-                    console.log("Stored password failed");
-                    localStorage.removeItem('pastebin_password');
-                    // If stored password failed, maybe prompt user? 
-                    // Or just show retry button to avoid annoyance of immediate prompt loop
-                    retryBtn.style.display = "block";
-                    retryBtn.textContent = "Stored password invalid. Click to login.";
-                } else {
-                    // Already authenticated
-                    document.getElementById('download-btn').style.display = 'block';
-                }
-            } else {
-                // No stored password, prompt immediately
-                await requestPasswordAndDecrypt();
-            }
-        });
-    </script>
+    } else {
+        // No stored password, prompt immediately
+        await requestPasswordAndDecrypt();
+    }
+});
+</script>
 
 </body>
-
 </html>

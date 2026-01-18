@@ -3,6 +3,7 @@ import argparse
 import subprocess
 import os
 import sys
+import json
 
 # Template based on the refactored index.html
 # {PAYLOAD_DIVS} will be replaced by the generated blocks.
@@ -202,6 +203,7 @@ async function tryDecryptAll(password) {
         const payloadDiv = paste.querySelector('.encrypted-payload');
         const displayDiv = paste.querySelector('.paste-content-display');
         const statusSpan = paste.querySelector('.status');
+        const headerSpan = paste.querySelector('.paste-header span:first-child');
         const language = paste.dataset.language || 'text';
 
         // Skip if already successfully decrypted
@@ -218,19 +220,30 @@ async function tryDecryptAll(password) {
                 const loadingDiv = displayDiv.querySelector('.loading');
                 if (loadingDiv) loadingDiv.textContent = "Attempting decryption...";
 
-                const decryptedText = await decryptOpenSSL(encryptedText, password);
+                const decryptedJson = await decryptOpenSSL(encryptedText, password);
                 
+                // Parse JSON Payload
+                // Format: { "filename": "example.txt", "content": "file content" }
+                const data = JSON.parse(decryptedJson);
+                
+                const filename = data.filename || "unknown_file";
+                const content = data.content || "";
+
                 // Success: Update UI
                 statusSpan.textContent = "Decrypted";
                 statusSpan.style.color = "#28a745"; // Green
                 
-                // Store decrypted text for download functionality
-                paste.dataset.decryptedContent = decryptedText;
+                // Reveal real filename
+                headerSpan.textContent = filename;
+                
+                // Store decrypted data for download functionality
+                paste.dataset.filename = filename; // Restore filename to DOM
+                paste.dataset.decryptedContent = content;
                 
                 const pre = document.createElement('pre');
                 const code = document.createElement('code');
                 code.className = `language-${language}`;
-                code.textContent = decryptedText;
+                code.textContent = content;
                 
                 pre.appendChild(code);
                 displayDiv.innerHTML = '';
@@ -240,6 +253,7 @@ async function tryDecryptAll(password) {
                 successCount++;
 
             } catch (err) {
+                console.error(err);
                 // Show error but don't fail hard, user can try another password
                 statusSpan.textContent = "Locked"; 
                 statusSpan.style.color = "#666";
@@ -362,20 +376,25 @@ def detect_language(filepath):
     return mapping.get(ext, 'text')
 
 def encrypt_file(filepath, password):
-    """Encrypts file content using openssl command."""
+    """Encrypts file content + metadata using openssl command."""
     if not os.path.exists(filepath):
         print(f"Error: File '{filepath}' not found.", file=sys.stderr)
         return None
 
     try:
         # Read file content
-        with open(filepath, 'rb') as f:
+        with open(filepath, 'r', encoding='utf-8') as f:
             content = f.read()
+            
+        # Create JSON payload
+        filename = os.path.basename(filepath)
+        payload = {
+            "filename": filename,
+            "content": content
+        }
+        json_str = json.dumps(payload)
 
         # Run openssl command
-        # echo "content" | openssl ... (handling newlines and binary data can be tricky with echo)
-        # Better to pass via stdin to subprocess
-        
         cmd = [
             'openssl', 'enc', '-aes-256-cbc', 
             '-pbkdf2', '-iter', '100000', 
@@ -385,7 +404,7 @@ def encrypt_file(filepath, password):
         
         result = subprocess.run(
             cmd,
-            input=content,
+            input=json_str.encode('utf-8'),
             capture_output=True,
             check=True
         )
@@ -404,6 +423,7 @@ def main():
     parser.add_argument('-p', '--password', required=True, help="Password for encryption")
     parser.add_argument('files', nargs='+', help="List of files to encrypt and embed")
     parser.add_argument('-o', '--output', default='output.html', help="Output HTML filename (default: output.html)")
+    parser.add_argument('--privacy', action='store_true', help="Hide actual filenames in the HTML interface")
 
     args = parser.parse_args()
 
@@ -416,12 +436,13 @@ def main():
         encrypted_content = encrypt_file(filepath, args.password)
         if encrypted_content:
             language = detect_language(filepath)
-            filename = os.path.basename(filepath)
+            # We don't put filename in data-filename anymore to be secure
+            # We put a place holder.
             
             div_html = f"""
-    <div class="paste-container" data-filename="{filename}" data-language="{language}">
+    <div class="paste-container" data-language="{language}">
         <div class="paste-header">
-            <span>{filename}</span>
+            <span>Encrypted File</span>
             <span class="status">Locked</span>
         </div>
         <div class="encrypted-payload" style="display:none;">
